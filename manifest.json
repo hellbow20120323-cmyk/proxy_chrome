@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Simple Proxy Switcher",
+  "description": "在 macOS 上快速配置和切换 HTTP / SOCKS5 代理（本地或远程），类似 SwitchyOmega 的轻量版。",
+  "version": "1.0.0",
+  "permissions": [
+    "proxy",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Proxy",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

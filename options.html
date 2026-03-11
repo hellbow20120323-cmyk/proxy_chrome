@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Proxy 高级配置</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px 32px;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+        background: #f3f4f6;
+        color: #111827;
+      }
+
+      .card {
+        max-width: 720px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+        padding: 20px 22px 24px;
+      }
+
+      h1 {
+        font-size: 18px;
+        margin: 0 0 4px;
+      }
+
+      .subtitle {
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 18px;
+      }
+
+      .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 16px 0 8px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1.2fr 0.8fr;
+        gap: 10px 16px;
+        align-items: center;
+      }
+
+      label {
+        font-size: 13px;
+        color: #374151;
+      }
+
+      select,
+      input[type="text"],
+      input[type="number"],
+      textarea {
+        font-size: 13px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        box-sizing: border-box;
+        width: 100%;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 82px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        line-height: 1.4;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.15);
+      }
+
+      .hint {
+        font-size: 12px;
+        color: #9ca3af;
+        margin-top: 4px;
+      }
+
+      .footer {
+        margin-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+      }
+
+      .btn {
+        border-radius: 999px;
+        border: none;
+        padding: 6px 14px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: #2563eb;
+        color: white;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: #6b7280;
+      }
+
+      .status {
+        font-size: 12px;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>代理配置</h1>
+      <div class="subtitle">
+        为 macOS 上的 Chrome 配置 HTTP / SOCKS 代理，一般配合 Clash、Surge 等本地客户端使用。
+      </div>
+
+      <div class="section-title">默认代理服务器</div>
+      <div class="grid">
+        <div>
+          <label for="protocol">协议</label>
+          <select id="protocol">
+            <option value="SOCKS5">SOCKS5</option>
+            <option value="SOCKS4">SOCKS4</option>
+            <option value="HTTP">HTTP</option>
+            <option value="HTTPS">HTTPS</option>
+          </select>
+        </div>
+        <div>
+          <label for="host">服务器地址</label>
+          <input id="host" type="text" placeholder="127.0.0.1" />
+          <div class="hint">本机代理一般是 127.0.0.1</div>
+        </div>
+        <div>
+          <label for="port">端口</label>
+          <input id="port" type="number" min="1" max="65535" placeholder="7890" />
+        </div>
+      </div>
+
+      <div class="section-title">不通过代理的地址（黑名单）</div>
+      <textarea
+        id="bypassList"
+        placeholder="每行一个域名或 IP，例如：&#10;127.0.0.1&#10;localhost&#10;*.company.internal"
+      ></textarea>
+      <div class="hint">
+        支持通配符，例如
+        <code>*.example.com</code>。这些地址会直接连接，不走代理。
+      </div>
+
+      <div class="footer">
+        <span id="status" class="status"></span>
+        <div>
+          <button id="reset" class="btn btn-ghost">恢复默认</button>
+          <button id="save" class="btn btn-primary">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>
+
